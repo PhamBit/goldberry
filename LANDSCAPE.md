@@ -199,6 +199,6 @@ The current public position appears defensible, subject to continued challenge a
 
 ---
 
-*This document will be updated as new projects are identified. If you know of comparable work, please open an issue: github.com/PhamBit/goldberry-cognionews/issues*
+*This document will be updated as new projects are identified. If you know of comparable work, please open an issue: github.com/PhamBit/goldberry/issues*
 
 *© Cogniosynthesis Portal Ltd. MIT Licensed.*
