@@ -1,0 +1,11 @@
+.DS_Store
+*.pyc
+__pycache__/
+.venv/
+venv/
+*.swp
+*~
+*.egg-info/
+substack-*.md
+VIDEO-SCRIPT-*.md
+launch-copy.md

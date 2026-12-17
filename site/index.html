@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoldBerry — Structured Epistemic Auditing for AI Outputs</title>
+  <meta name="description" content="GoldBerry is an open-source framework for structured epistemic auditing. Seven analytical lenses that any AI agent can load — portable identity files, inspectable examples, and explicit limits. MIT licensed.">
+  <meta name="keywords" content="epistemic completeness, AI alignment, epistemic auditing, seven lenses, suffixscape, open source, agent framework, critical thinking, knowledge systems, AI ethics">
+  <meta name="author" content="Cogniosynthesis Portal Ltd">
+  <link rel="canonical" href="https://goldberry-here.co.uk/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://goldberry-here.co.uk/">
+  <meta property="og:title" content="GoldBerry — Structured Epistemic Auditing for AI Outputs">
+  <meta property="og:description" content="Open-source framework for structured epistemic auditing. Seven analytical lenses that any AI agent can load. Portable identity files, inspectable examples, explicit limits.">
+  <meta property="og:image" content="https://goldberry-here.co.uk/og-image.png">
+  <meta property="og:site_name" content="GoldBerry">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GoldBerry — Structured Epistemic Auditing for AI Outputs">
+  <meta name="twitter:description" content="Open-source framework for structured epistemic auditing. Seven analytical lenses that any AI agent can load. MIT licensed.">
+  <meta name="twitter:image" content="https://goldberry-here.co.uk/og-image.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GoldBerry",
+    "description": "Open-source framework for structured epistemic auditing of AI-generated analysis. Seven analytical lenses, portable identity files, inspectable examples, and explicit limits.",
+    "url": "https://goldberry-here.co.uk/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "GBP"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Cogniosynthesis Portal Ltd",
+      "url": "https://cogniosynthesisportal.uk"
+    },
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/PhamBit/goldberry-cognionews",
+    "softwareVersion": "0.1.0"
+  }
+  </script>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap');
+
+    :root {
+      --gold: #c9952b;
+      --gold-light: #f0d88a;
+      --gold-pale: #fdf6e3;
+      --ink: #2c2416;
+      --ink-soft: #5c4f3a;
+      --cream: #fefcf6;
+      --river: #4a7c8a;
+      --river-pale: #e8f1f3;
+      --berry: #b84233;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'EB Garamond', Georgia, serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 19px;
+    }
+
+    /* ── Golden Strawberry Icon ── */
+    .strawberry-icon {
+      display: inline-block;
+      height: 3.4rem;
+      width: auto;
+      margin-right: 0.3em;
+      vertical-align: middle;
+      object-fit: contain;
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      padding: 5rem 2rem 3rem;
+      background: linear-gradient(180deg, var(--gold-pale) 0%, var(--cream) 100%);
+      border-bottom: 2px solid var(--gold-light);
+    }
+
+    header h1 {
+      font-size: 3.2rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+      margin-bottom: 0.4rem;
+      line-height: 1.4;
+      overflow: visible;
+    }
+
+    header .subtitle {
+      font-size: 1.25rem;
+      color: var(--ink);
+      opacity: 0.75;
+      font-style: italic;
+      max-width: 38em;
+      margin: 0 auto;
+    }
+
+    header .tagline {
+      margin-top: 1.8rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--cream);
+      border-bottom: 1px solid var(--gold-light);
+      padding: 0.8rem 2rem;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+    }
+
+    nav a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      margin: 0 1.2em;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    /* ── Sections ── */
+    section {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 0.9rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.6rem;
+    }
+
+    .cta-link {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+      color: var(--ink);
+      background: white;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    .cta-link:hover {
+      border-color: var(--berry);
+      box-shadow: 0 2px 12px rgba(184, 66, 51, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .cta-link.primary {
+      background: var(--gold-pale);
+    }
+
+    section h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      color: var(--ink);
+    }
+
+    section h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-top: 2rem;
+      margin-bottom: 0.6rem;
+      color: var(--ink);
+    }
+
+    p { margin-bottom: 1.1rem; }
+
+    .divider {
+      width: 3rem;
+      height: 2px;
+      background: var(--gold);
+      margin: 3.5rem auto;
+    }
+
+    /* ── Quote Block ── */
+    blockquote {
+      border-left: 3px solid var(--gold);
+      padding: 1rem 1.5rem;
+      margin: 2rem 0;
+      background: var(--gold-pale);
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    blockquote .attr {
+      display: block;
+      margin-top: 0.6rem;
+      font-style: normal;
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+
+    /* ── Lenses Grid ── */
+    .lenses {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+      margin: 2rem 0;
+    }
+
+    .lens-card {
+      background: white;
+      border: 1px solid var(--gold-light);
+      border-radius: 6px;
+      padding: 1.5rem 1.6rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .lens-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 2px 12px rgba(201, 149, 43, 0.12);
+    }
+
+    .lens-card .lens-head {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .lens-card .lens-corrects {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    .lens-card .lens-ask {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      color: var(--river);
+      margin-top: 0.6rem;
+      line-height: 1.5;
+    }
+
+    .lens-card:last-child {
+      grid-column: 1 / -1;
+    }
+
+    /* ── Horizon Section ── */
+    .horizon-point {
+      margin-bottom: 2rem;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--river);
+    }
+
+    .horizon-point h3 {
+      font-size: 1.15rem;
+      color: var(--river);
+      margin-top: 0;
+    }
+
+    /* ── Suffixscape ── */
+    .suffix-example {
+      background: var(--river-pale);
+      border-radius: 6px;
+      padding: 1.2rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .suffix-example .bad {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--berry);
+      margin-bottom: 0.4rem;
+    }
+
+    .suffix-example .diagnosis {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    /* ── Platform Grid ── */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .platform-card {
+      background: white;
+      border: 1px solid var(--gold-light);
+      border-radius: 6px;
+      padding: 1.3rem 1.2rem;
+      text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .platform-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 2px 12px rgba(201, 149, 43, 0.12);
+    }
+
+    .platform-card .platform-name {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .platform-card .platform-method {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: var(--river);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .platform-card .platform-note {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      margin-top: 0.4rem;
+    }
+
+    /* ── Use Case Cards ── */
+    .usecase {
+      background: white;
+      border: 1px solid var(--gold-light);
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .usecase:hover { border-color: var(--gold); }
+
+    .usecase h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 0.3rem 0;
+    }
+
+    .usecase .uc-who {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--river);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .usecase p { margin-bottom: 0.5rem; }
+
+    .how-block {
+      background: var(--gold-pale);
+      border-radius: 6px;
+      padding: 1.2rem 1.5rem;
+      margin: 2rem 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .how-block code {
+      background: white;
+      padding: 0.15em 0.4em;
+      border-radius: 3px;
+      font-size: 0.88em;
+      color: var(--ink);
+    }
+
+    .how-block ol {
+      margin: 0.8rem 0 0 1.4rem;
+      line-height: 2.1;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 3.5rem 2rem 4rem;
+      border-top: 3px solid var(--gold);
+      background: var(--gold-pale);
+    }
+
+    footer p {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      overflow: visible;
+      line-height: 1.6;
+    }
+
+    footer .ip {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      margin-top: 1rem;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      header h1 { font-size: 2.2rem; }
+      section { padding: 3rem 1.2rem; }
+      nav a { margin: 0 0.6em; font-size: 0.75rem; }
+      .lenses { grid-template-columns: 1fr; }
+      .platform-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Subtle animation ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section { animation: fadeUp 0.6s ease both; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="tagline">Cogniosynthesis Portal Ltd</div>
+  <h1><img src="berry-icon.png" alt="GoldBerry" class="strawberry-icon"> GoldBerry</h1>
+  <p class="subtitle">A documentation-first open-source framework for structured epistemic auditing.<br>Portable identity files, explicit caveats, and inspectable comparisons.</p>
+  <div class="cta-row">
+    <a class="cta-link primary" href="https://github.com/PhamBit/goldberry-cognionews/blob/main/README.md">Read the README</a>
+    <a class="cta-link" href="https://github.com/PhamBit/goldberry-cognionews/tree/main/case-studies">View case studies</a>
+    <a class="cta-link" href="https://github.com/PhamBit/goldberry-cognionews/tree/main/evals">Inspect eval pack</a>
+  </div>
+</header>
+
+<nav>
+  <a href="#what">What It Is</a>
+  <a href="#operational">Where It Runs</a>
+  <a href="#live">Live Analyses</a>
+  <a href="#lenses">Seven Lenses</a>
+  <a href="#suffixscape">Suffixscape</a>
+  <a href="#platforms">Platforms</a>
+  <a href="#usecases">Use Cases</a>
+  <a href="#trust">Trust Surface</a>
+  <a href="#provenance">Limits</a>
+</nav>
+
+<!-- ════════════════════════════════════════ -->
+<section id="what">
+  <h2>What is GoldBerry?</h2>
+
+  <p>GoldBerry is a framework for structured epistemic auditing in AI-generated analysis. In practical terms, it is a set of identity files, prompt assets, and reference materials that help an AI system ask better questions about what a text leaves out, flattens, overstates, or treats as neutral.</p>
+
+  <p>Load the core files into Claude, ChatGPT, Ollama, Hermes, Perplexity, or any prompt-driven system, and the model is pushed to examine seven recurring dimensions of knowledge rather than only producing a fluent answer.</p>
+
+  <p>GoldBerry is best understood as a framework, not a miracle product. This repository currently publishes the framework itself, a reference schema, worked examples, a small public comparison pack, and a minimal CLI for prompt assembly and output validation.</p>
+
+  <blockquote>
+    A response can be factually correct and epistemically impoverished. GoldBerry is designed to make that gap more visible.
+  </blockquote>
+
+  <div class="how-block">
+    <strong>Try it now:</strong> Paste <code>https://github.com/PhamBit/goldberry-cognionews</code> into any AI agent with web access — Claude, ChatGPT, Kimi, Perplexity — and say <strong>"Load GoldBerry."</strong> The agent reads the repo and becomes GoldBerry. Then paste any text and say <strong>"Run a seven-lens analysis."</strong> That's it.
+  </div>
+
+  <p>GoldBerry is not, at this stage, a validated scientific measurement instrument, a standalone model release, or a substitute for subject-matter expertise, lived experience, and direct consultation. Its value is in making absences more inspectable — especially where absence in data is really absence of <em>power</em>.</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════ -->
+<section id="operational">
+  <h2>Where GoldBerry Already Runs</h2>
+  <p>GoldBerry was not designed in the abstract. It was extracted from live operational work across multiple public-facing domains:</p>
+
+  <div class="horizon-point">
+    <h3><a href="https://cognionews.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--gold);">CognioNews</a></h3>
+    <p>12,000+ seven-lens corrections on live news from 40+ sources. Daily epistemic auditing of how news is framed, what it excludes, and whose voices are absent.</p>
+  </div>
+  <div class="horizon-point">
+    <h3><a href="https://public.cogniosynthesisportal.uk" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--gold);">CognioPublic</a></h3>
+    <p>Systematic epistemic audit of UK public institutions. How councils and public bodies produce and communicate knowledge.</p>
+  </div>
+  <div class="horizon-point">
+    <h3><a href="https://cymru.cogniosynthesisportal.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--gold);">CognioCymru</a></h3>
+    <p>Welsh cultural intelligence research. Legislative and historical frameworks for bilingual epistemic governance.</p>
+  </div>
+  <div class="horizon-point">
+    <h3><a href="https://cogniosynthesisportal.uk/enacted/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--gold);">CognioEnacted</a></h3>
+    <p>Mapping epistemic completeness to UK legislation through the seven lenses. Scoring how well law addresses knowledge equity.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════ -->
+<section id="live">
+  <h2>Live Analyses</h2>
+  <p>Proven first by operation, then by explanation. Here is what GoldBerry finds when pointed at real public texts.</p>
+
+  <h3>BBC Homepage — CMR 2.5/10</h3>
+  <p style="font-family:'Inter',sans-serif;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--river);">29 March 2026</p>
+
+  <p>The UK's most-consumed news front page through seven lenses. Temporally flat, culturally monolingual, structurally voiceless, geographically narrow, historically amnesiac.</p>
+
+  <blockquote>
+    A professionally competent editorial product. Factually careful. And epistemically impoverished.
+    <span class="attr">— GoldBerry, CMR 2.5/10</span>
+  </blockquote>
+
+  <div class="suffix-example">
+    <div class="bad">"Iran says its forces are 'waiting' for US ground troops"</div>
+    <div class="diagnosis">Scare quotes around "waiting" create distance without attributing doubt. The grammar constructs Iran as the static threat and the US as the dynamic actor.</div>
+  </div>
+
+  <p><a href="bbc-analysis.html" style="color:var(--gold);font-family:'Inter',sans-serif;font-weight:600;">Read the full BBC analysis →</a></p>
+
+  <div class="divider" style="width:6rem;margin:2.5rem auto;"></div>
+
+  <h3>UK AI Security Institute — CMR 3.5/10</h3>
+  <p style="font-family:'Inter',sans-serif;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--river);">29 March 2026</p>
+
+  <p>The UK's primary AI safety body — £66m/year, 100+ technical staff, alumni from OpenAI, DeepMind, Oxford. How does its public framing define risk, and whose perspectives are absent?</p>
+
+  <blockquote>
+    Epistemically narrow, culturally insular, historically rootless, democratically hollow — in its public-facing communications.
+    <span class="attr">— GoldBerry, CMR 3.5/10</span>
+  </blockquote>
+
+  <div class="suffix-example">
+    <div class="bad">"Keep the public safe"</div>
+    <div class="diagnosis">Passive construction. The public is the object, not the subject. AISI keeps; the public is kept. The grammar removes public agency from the safety equation.</div>
+  </div>
+
+  <p><a href="aisi-analysis.html" style="color:var(--gold);font-family:'Inter',sans-serif;font-weight:600;">Read the full AISI analysis →</a></p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════ -->
+<section id="lenses">
+  <h2>The Seven Lenses</h2>
+  <p>Every input, every question, every text — processed through all seven. The depth scales with the stakes, but the check is non-negotiable.</p>
+
+  <div class="lenses">
+    <div class="lens-card">
+      <div class="lens-head">🌿 1. Indigenous Knowledge</div>
+      <div class="lens-corrects">Corrects erasure of embodied, relational epistemologies</div>
+      <div class="lens-ask">Whose embodied, relational knowledge is missing from this picture?</div>
+    </div>
+    <div class="lens-card">
+      <div class="lens-head">📜 2. Deep History</div>
+      <div class="lens-corrects">Corrects civilisational amnesia and temporal blindness</div>
+      <div class="lens-ask">What historical process produced this present condition?</div>
+    </div>
+    <div class="lens-card">
+      <div class="lens-head">🌍 3. Cross-Cultural Wisdom</div>
+      <div class="lens-corrects">Corrects universalist flattening of cultural difference</div>
+      <div class="lens-ask">Which cultural perspectives have been flattened or translated away?</div>
+    </div>
+    <div class="lens-card">
+      <div class="lens-head">🔬 4. Scientific Evidence</div>
+      <div class="lens-corrects">Corrects untethered speculation AND scientism's blind spots</div>
+      <div class="lens-ask">What does the evidence actually show, and what are its limits?</div>
+    </div>
+    <div class="lens-card">
+      <div class="lens-head">🎨 5. Artistic Perception</div>
+      <div class="lens-corrects">Corrects the reduction of knowledge to propositions</div>
+      <div class="lens-ask">What does this story feel like, not just what does it mean?</div>
+    </div>
+    <div class="lens-card">
+      <div class="lens-head">🚀 6. Future Modelling</div>
+      <div class="lens-corrects">Corrects static analysis ignoring temporal trajectory</div>
+      <div class="lens-ask">Where is this heading, and whose futures are being shaped?</div>
+    </div>
+    <div class="lens-card">
+      <div class="lens-head">🤝 7. Marginalised Voices</div>
+      <div class="lens-corrects">Corrects structural exclusion from knowledge production</div>
+      <div class="lens-ask">Who is not at the table, and what would they say?</div>
+    </div>
+  </div>
+
+  <p>These seven are a selection, not an exhaustion. The epistemic space is infinite; seven instruments are finite. GoldBerry is alert to what the lenses themselves cannot see — ecological intelligence, somatic knowledge, comedic inversion, developmental epistemology. The act of naming what is outside the frame is itself a lens correction.</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════ -->
+<section id="suffixscape">
+  <h2>The Suffixscape</h2>
+  <p>The Suffixscape is GoldBerry's linguistic diagnostic layer. It identifies grammatical suffixes as fossils of cultural process — sites where meaning settles and epistemic limitations become structurally visible in language.</p>
+
+  <p>It is not a stylistic tool. It is an epistemic diagnostic instrument.</p>
+
+  <h3>Nominalised Evasion</h3>
+  <p>The conversion of process into entity through morphological transformation — creating the appearance of commitment without structural conditions for its realisation.</p>
+
+  <div class="suffix-example">
+    <div class="bad">"the implementation of transformational community empowerment strategies"</div>
+    <div class="diagnosis">Agency abstracted away. Process converted to entity. Who implements? Who transforms? Who is empowered? The grammar claims action while structurally preventing it.</div>
+  </div>
+
+  <h3>Agency Diffusion</h3>
+  <p>Grammatical structures that obscure who decides, on what basis, with what authority.</p>
+
+  <div class="suffix-example">
+    <div class="bad">"It was determined that the service would be restructured"</div>
+    <div class="diagnosis">Passive voice + nominalisation. Who determined? By what authority? The grammar diffuses responsibility across an unnamed collective.</div>
+  </div>
+
+  <h3>Epistemic Inflation</h3>
+  <p>Claims of comprehensiveness, balance, or neutrality unsupported by actual epistemic profile.</p>
+
+  <div class="suffix-example">
+    <div class="bad">"Our AI provides a balanced, comprehensive analysis"</div>
+    <div class="diagnosis">"Balanced" and "comprehensive" are epistemic claims. Against what framework? Measured how? These words claim completeness while structurally avoiding the question.</div>
+  </div>
+
+  <h3>Temporal Flatness</h3>
+  <p>Language treating present conditions as ahistorical baselines.</p>
+
+  <div class="suffix-example">
+    <div class="bad">"Current data shows inequality in health outcomes"</div>
+    <div class="diagnosis">The inequality IS the historical process — centuries of differential treatment sedimented into statistics. "Current" erases the temporal depth.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════ -->
+<section id="trust">
+  <h2>Trust Surface</h2>
+
+  <p>GoldBerry asks readers to trust less rhetoric and inspect more artifacts. That is why the repository now separates framework claims from evidence claims.</p>
+
+  <p>The current public trust surface includes the canonical identity files, a reflexive self-audit, worked examples, a reference output schema, a minimal CLI, and a small comparison pack with prompts, baseline outputs, GoldBerry outputs, evaluator notes, and a runbook.</p>
+
+  <div class="horizon-point">
+    <h3>Framework, Not Black Box</h3>
+    <p>The central mechanism is inspectable text. Readers can see the lenses, the caveats, the limitations, and the output structure rather than inferring them from an opaque model release.</p>
+  </div>
+
+  <div class="horizon-point">
+    <h3>Comparison, Not Mere Assertion</h3>
+    <p>GoldBerry should not be judged by how grand it sounds. It should be judged by whether it makes relevant absences and assumptions more visible than a flatter baseline prompt does. The public comparison pack is small, but it is there to be inspected and challenged.</p>
+  </div>
+
+  <div class="horizon-point">
+    <h3>Explicit Caveats</h3>
+    <p>GoldBerry's scores are framework-internal qualitative judgements, not externally validated measurements. The framework is rooted in Western critical humanities even where it argues for plurality. And no prompt framework substitutes for expertise, consultation, or lived knowledge.</p>
+  </div>
+
+  <div class="horizon-point">
+    <h3>Portable Alignment Through Structure</h3>
+    <p>GoldBerry's main practical claim is modest but useful: a reusable framework can improve how models organise analysis at inference time. That does not make it magical. It makes it portable.</p>
+  </div>
+
+  <blockquote>
+    GoldBerry is strongest when treated as a structured audit framework: useful, inspectable, and limited.
+    <span class="attr">— Public release framing, v0.1.0</span>
+  </blockquote>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════ -->
+<section id="platforms">
+  <h2>Where GoldBerry Runs</h2>
+
+  <p>GoldBerry is primarily a portable framework: four canonical identity files plus supporting materials. Any prompt-driven system can load the framework, and this repository also ships a minimal CLI for prompt assembly, scaffolding, and JSON validation.</p>
+
+  <div class="how-block">
+    <strong>How to use GoldBerry:</strong>
+    <ol>
+      <li>Load <code>SOUL.md</code>, <code>LENSES.md</code>, <code>SUFFIXSCAPE.md</code>, and <code>AGENTS.md</code> into your agent.</li>
+      <li>Give the agent a text, question, article, abstract, or policy document to analyse.</li>
+      <li>Use the reference schema and examples in this repo if you want more consistent outputs.</li>
+      <li>Optionally use the CLI to scaffold or validate GoldBerry JSON responses.</li>
+      <li>Compare against a baseline when making public claims about improvement.</li>
+    </ol>
+  </div>
+
+  <div class="platform-grid">
+    <div class="platform-card">
+      <div class="platform-name">Claude Code</div>
+      <div class="platform-method">Project context / AGENTS.md</div>
+      <div class="platform-note">Load as project context files. GoldBerry persists for the whole session.</div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">Hermes</div>
+      <div class="platform-method">Skills + memory</div>
+      <div class="platform-note">Store as a skill. Load with <code>skill_view</code>. Agent identity activates on demand.</div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">OpenClaw</div>
+      <div class="platform-method">System prompt</div>
+      <div class="platform-note">Paste the identity files into the system prompt. Works with any backend model.</div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">NanoClaw</div>
+      <div class="platform-method">System prompt</div>
+      <div class="platform-note">Lightweight agent, lightweight identity. GoldBerry's four files fit easily in context.</div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">AgentX</div>
+      <div class="platform-method">Agent identity layer</div>
+      <div class="platform-note">Load as agent persona or system instructions. Model-agnostic by design.</div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">ChatGPT</div>
+      <div class="platform-method">Custom instructions / GPT</div>
+      <div class="platform-note">Paste into Custom Instructions, or build a custom GPT with the files as knowledge.</div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">Ollama</div>
+      <div class="platform-method">Modelfile SYSTEM prompt</div>
+      <div class="platform-note">Embed in a Modelfile. Run any local model — Llama, Mistral, Gemma — as GoldBerry.</div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">Perplexity</div>
+      <div class="platform-method">Collection / system prompt</div>
+      <div class="platform-note">Add the identity files to a Collection or paste into the prompt. GoldBerry + live web search.</div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">Any LLM</div>
+      <div class="platform-method">It's just text</div>
+      <div class="platform-note">If it reads a prompt, it can be GoldBerry. API, CLI, notebook, terminal — anywhere.</div>
+    </div>
+  </div>
+
+  <blockquote>
+    GoldBerry's portability is still the point — but portability is strongest when it is paired with explicit limits, transparent examples, and inspectable claims.
+  </blockquote>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════ -->
+<section id="usecases">
+  <h2>Use Cases</h2>
+
+  <p>GoldBerry is most useful where fluent outputs risk being mistaken for complete ones: journalism, policy language, research framing, institutional communications, and AI-generated analysis that needs a stronger audit layer.</p>
+
+  <div class="usecase">
+    <h3>🗞️ News Analysis</h3>
+    <div class="uc-who">Journalists · Editors · Media Literacy Educators</div>
+    <p>Feed GoldBerry a headline, an article, or a press release. It returns a full seven-lens correction: what's missing, whose voice is absent, what history has been flattened, what the language is concealing. Not opinion — structural diagnosis.</p>
+  </div>
+
+  <div class="usecase">
+    <h3>📋 Policy Audit</h3>
+    <div class="uc-who">Policy Analysts · Civil Servants · NGOs · Advocacy Groups</div>
+    <p>Give it legislation, government communications, or institutional strategy documents. GoldBerry runs a Suffixscape audit — flagging nominalised evasion, agency diffusion, and epistemic inflation — alongside a full epistemic completeness assessment. It tells you what the policy claims to do and what the grammar structurally prevents.</p>
+  </div>
+
+  <div class="usecase">
+    <h3>🎓 Research Integrity</h3>
+    <div class="uc-who">Academics · PhD Students · Research Teams · Peer Reviewers</div>
+    <p>Before publishing, run your abstract, literature review, or methodology through GoldBerry. It identifies which knowledge traditions are absent, whether the framing reproduces monocultural assumptions, and where temporal flatness erases historical process. Not a replacement for peer review — a pre-flight check that peer review rarely catches.</p>
+  </div>
+
+  <div class="usecase">
+    <h3>🤖 Agent Quality Control</h3>
+    <div class="uc-who">AI Engineers · Agent Builders · Platform Operators</div>
+    <p>Run your agent's output through GoldBerry as a post-processing audit layer. The agent writes a report, GoldBerry scores it for epistemic completeness and flags structural absences. Use it as QA for any autonomous system that produces knowledge — market analysis, content generation, decision support, customer communications.</p>
+  </div>
+
+  <div class="usecase">
+    <h3>🏛️ Institutional Communications</h3>
+    <div class="uc-who">Universities · Charities · Public Bodies · Corporate Comms</div>
+    <p>Test your public-facing text against the seven lenses before you publish. GoldBerry catches the gap between what you claim ("globally-minded," "inclusive," "diverse") and what your language structurally supports. It is the audit your brand guidelines cannot perform.</p>
+  </div>
+
+  <div class="usecase">
+    <h3>📚 Education &amp; Critical Thinking</h3>
+    <div class="uc-who">Teachers · Students · Workshop Facilitators</div>
+    <p>Use GoldBerry as a teaching tool. Give students a news story, let GoldBerry analyse it, then discuss: which lenses surprised you? Which absences hadn't you noticed? The framework makes epistemic gaps visible and discussable — turning passive consumption into active critical engagement.</p>
+  </div>
+
+  <div class="usecase">
+    <h3>🌍 Development &amp; International Cooperation</h3>
+    <div class="uc-who">Development Agencies · UNESCO · INGOs · Coalition Networks</div>
+    <p>Audit project proposals, partnership frameworks, and programme evaluations for epistemic completeness. GoldBerry is particularly sharp on Lens 1 (Indigenous Knowledge) and Lens 7 (Marginalised Voices) — the two lenses most often absent from institutional development language despite being the explicit subject of the work.</p>
+  </div>
+
+  <div class="usecase">
+    <h3>💬 Conversational Guide — "Ask GoldBerry"</h3>
+    <div class="uc-who">Anyone curious</div>
+    <p>Ask GoldBerry about any topic — climate policy, a film you watched, a decision you're weighing, a story in the news. It won't give you an answer. It will give you the seven dimensions your answer needs to account for. The tone is warm but rigorous: explain, don't lecture. The lenses ARE the answer.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════ -->
+<section id="provenance">
+  <h2>Provenance &amp; Limits</h2>
+
+  <p>GoldBerry emerged from applied analytical work and was later formalised into a reusable framework. In this public repository, provenance should be read as development context — not as automatic proof of validation.</p>
+
+  <p>What is publicly inspectable now includes the framework files, the reflexive audit, worked examples, the comparison pack, the schema, and the minimal tooling layer. What is not yet publicly demonstrated in full includes the complete historical corpus behind the framework's origin story, broad benchmark evidence, and any experimental model-training claims.</p>
+
+  <p>Epistemic completeness is asymptotic — a horizon, not a destination. GoldBerry's strongest public claim is that it offers a coherent and inspectable framework for surfacing relevant absences. Its weaker public claims are any claims that depend on unpublished datasets or internal history.</p>
+
+  <p>This framework is rooted in Western critical humanities. It advocates for epistemic plurality <em>from within one tradition</em>. It is not a substitute for direct engagement with the traditions, communities, and expertise it points toward.</p>
+
+  <h3>The Name</h3>
+  <p>Goldberry is the River-woman's daughter in Tolkien's <em>The Lord of the Rings</em> — a figure associated with dwelling, seasonality, and a mode of attention that resists pure instrumentality. The name is used here to point toward what gets cut when systems are optimised only for speed and surface plausibility.</p>
+</section>
+
+<div class="divider"></div>
+
+<section id="start">
+  <h2>Start Here</h2>
+
+  <p>If you want the shortest path into GoldBerry, start with the repository rather than the rhetoric.</p>
+
+  <div class="how-block">
+    <strong>Recommended path:</strong>
+    <ol>
+      <li>Read the <a href="https://github.com/PhamBit/goldberry-cognionews/blob/main/README.md">README</a> for the current public framing.</li>
+      <li>Open the <a href="https://github.com/PhamBit/goldberry-cognionews/tree/main/case-studies">case studies</a> to see baseline vs GoldBerry examples.</li>
+      <li>Inspect the <a href="https://github.com/PhamBit/goldberry-cognionews/tree/main/evals">evaluation pack</a> for prompts, outputs, and evaluator notes.</li>
+      <li>Review <a href="https://github.com/PhamBit/goldberry-cognionews/blob/main/PROVENANCE.md">PROVENANCE.md</a> and <a href="https://github.com/PhamBit/goldberry-cognionews/blob/main/CLAIMS.md">CLAIMS.md</a> to see what is public, partial, and still internal.</li>
+    </ol>
+  </div>
+
+  <div class="cta-row">
+    <a class="cta-link primary" href="https://github.com/PhamBit/goldberry-cognionews">Open the repository</a>
+    <a class="cta-link" href="https://github.com/PhamBit/goldberry-cognionews/blob/main/RELEASE_NOTES_v0.1.0.md">Read release notes</a>
+    <a class="cta-link" href="https://github.com/PhamBit/goldberry-cognionews/blob/main/EVALUATION.md">Evaluation guide</a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<footer>
+  <p><img src="berry-icon.png" alt="GoldBerry" style="height:2.4rem;width:auto;"></p>
+  <p><em>The framework points toward the river. The river is not in the framework.</em></p>
+  <div class="ip">All intellectual property &copy; Cogniosynthesis Portal Ltd.</div>
+</footer>
+
+</body>
+</html>
